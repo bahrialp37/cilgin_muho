@@ -9,110 +9,159 @@ st.set_page_config(page_title="ÇILGIN MÜHO", page_icon="😽🐾⚡")
 
 st.markdown("""
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
     /* ==========================================
-       1. MERCAN KIRMIZISI ARKA PLAN ÖZELLEŞTİRME
+       1. MODERN PEMBE DEGRADE & IŞIK EFEKTLİ ARKA PLAN
        ========================================== */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-        background-color: #FF6B6B !important;
-        background-image: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14) 0%, transparent 45%) !important;
-        color: #111827 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        background: linear-gradient(135deg, #ff5e7e 0%, #ff85a1 52%, #ffb3c6 100%) !important;
+        background-attachment: fixed !important;
+        color: #1f1629 !important;
     }
 
+    /* Üst cam şerit (Header) */
     header[data-testid="stHeader"] {
-        background-color: rgba(255, 107, 107, 0.85) !important;
-        backdrop-filter: blur(6px);
+        background: rgba(255, 94, 126, 0.45) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
     }
 
+    /* Alt giriş alanı arka planı */
     [data-testid="stBottom"], [data-testid="stBottomBlockContainer"] {
-        background-color: transparent !important;
+        background: linear-gradient(to top, rgba(255, 133, 161, 0.9), transparent) !important;
+        padding-top: 10px !important;
     }
 
     /* ==========================================
-       2. YAZI VE BAŞLIK RENKLERİ (YÜKSEK KONTRAST)
+       2. MODERN BAŞLIK KARTI VE TİPOGRAFİ
        ========================================== */
     h1 {
+        background: rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 18px !important;
+        padding: 16px 22px !important;
         color: #ffffff !important;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
         font-weight: 800 !important;
-        padding-bottom: 8px;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+        letter-spacing: -0.4px;
+        text-shadow: 0 2px 10px rgba(157, 23, 77, 0.35);
+        box-shadow: 0 8px 24px rgba(190, 24, 93, 0.16);
+        margin-bottom: 18px !important;
     }
 
     h2, h3 {
-        color: #1e2530 !important;
+        color: #4a0e2e !important;
+        font-weight: 700 !important;
     }
 
     [data-testid="stCaptionContainer"], small {
-        color: #1f2937 !important;
-        font-weight: 500;
+        color: #591c3a !important;
+        font-weight: 600 !important;
     }
 
     /* ==========================================
-       3. KULLANICI VE ASİSTAN MESAJ BALONLARI
+       3. BUZLU CAM (GLASSMORPHISM) SOHBET BALONLARI
        ========================================== */
-    /* Öğrenci (Kullanıcı) Balonu */
+    /* Öğrenci (Kullanıcı) Balonu - Parlak Beyaz Cam */
     [data-testid="stChatMessage"]:nth-child(odd) {
-        background-color: rgba(255, 255, 255, 0.92) !important;
-        border: 1px solid rgba(0, 0, 0, 0.08) !important;
-        border-left: 5px solid #1e2530 !important;
-        border-radius: 12px !important;
-        padding: 12px 16px !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        background: rgba(255, 255, 255, 0.88) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.95) !important;
+        border-left: 5px solid #e11d48 !important;
+        border-radius: 16px !important;
+        padding: 14px 18px !important;
+        margin-bottom: 10px !important;
+        box-shadow: 0 6px 20px rgba(159, 18, 57, 0.12) !important;
     }
     [data-testid="stChatMessage"]:nth-child(odd) .stMarkdown,
     [data-testid="stChatMessage"]:nth-child(odd) p,
     [data-testid="stChatMessage"]:nth-child(odd) span {
-        color: #111827 !important;
+        color: #1f1629 !important;
+        line-height: 1.6;
     }
 
-    /* Çılgın Mühendis (Asistan) Balonu */
+    /* Çılgın Müho (Asistan) Balonu - Derin Mürdüm/Gece Kartı */
     [data-testid="stChatMessage"]:nth-child(even) {
-        background-color: #1e2530 !important;
-        border: 1px solid rgba(255, 255, 255, 0.12) !important;
-        border-left: 5px solid #ffd166 !important;
-        border-radius: 12px !important;
-        padding: 12px 16px !important;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        background: rgba(29, 20, 39, 0.92) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 133, 161, 0.35) !important;
+        border-left: 5px solid #ff758f !important;
+        border-radius: 16px !important;
+        padding: 14px 18px !important;
+        margin-bottom: 10px !important;
+        box-shadow: 0 8px 24px rgba(29, 20, 39, 0.25) !important;
     }
     [data-testid="stChatMessage"]:nth-child(even) .stMarkdown,
     [data-testid="stChatMessage"]:nth-child(even) p,
     [data-testid="stChatMessage"]:nth-child(even) span,
     [data-testid="stChatMessage"]:nth-child(even) li {
-        color: #f8fafc !important;
+        color: #fdf2f8 !important;
+        line-height: 1.65;
     }
     [data-testid="stChatMessage"]:nth-child(even) [data-testid="stCaptionContainer"],
     [data-testid="stChatMessage"]:nth-child(even) small {
-        color: #cbd5e1 !important;
+        color: #f9a8d4 !important;
     }
 
     /* ==========================================
-       4. KOD BLOKLARI VE SOHBET GİRİŞ ÇUBUĞU
+       4. ARDUINO KOD BLOKLARI VE SATIR İÇİ KODLAR
        ========================================== */
     pre {
-        background-color: #0f141d !important;
-        border: 1px solid #334155 !important;
-        border-radius: 8px !important;
-        padding: 12px !important;
+        background-color: #120d18 !important;
+        border: 1px solid rgba(255, 117, 143, 0.4) !important;
+        border-radius: 12px !important;
+        padding: 14px !important;
+        box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
     }
     code {
-        color: #ffd166 !important;
-        font-family: 'Fira Code', 'Consolas', monospace !important;
+        color: #ff8fa3 !important;
+        font-family: 'Fira Code', monospace !important;
+        font-size: 0.92em !important;
     }
 
-    .stChatInputContainer input, [data-testid="stChatInput"] {
-        background-color: #1e2530 !important;
-        color: #ffffff !important;
-        border-radius: 12px !important;
+    /* ==========================================
+       5. MODERN SOHBET GİRİŞ ÇUBUĞU VE YAN MENÜ
+       ========================================== */
+    [data-testid="stChatInput"] {
+        background: rgba(29, 20, 39, 0.95) !important;
+        border: 2px solid rgba(255, 255, 255, 0.45) !important;
+        border-radius: 16px !important;
+        box-shadow: 0 8px 24px rgba(157, 23, 77, 0.22) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    [data-testid="stChatInput"]:focus-within {
+        border-color: #ffffff !important;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35) !important;
     }
     [data-testid="stChatInput"] textarea {
         color: #ffffff !important;
     }
+    [data-testid="stChatInput"] button {
+        background-color: #ff5e7e !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+    }
 
+    /* Yan Menü (Sidebar) */
     section[data-testid="stSidebar"] {
-        background-color: #1e2530 !important;
+        background: linear-gradient(180deg, #1d1427 0%, #2d1b36 100%) !important;
+        border-right: 1px solid rgba(255, 133, 161, 0.25);
     }
     section[data-testid="stSidebar"] * {
-        color: #f8fafc !important;
+        color: #fdf2f8 !important;
+    }
+    section[data-testid="stSidebar"] button {
+        background: linear-gradient(90deg, #ff5e7e, #ff758f) !important;
+        border: none !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 12px rgba(255, 94, 126, 0.35);
     }
     </style>
 """, unsafe_allow_html=True)
