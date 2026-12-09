@@ -125,27 +125,43 @@ st.markdown("""
         font-size: 0.92em !important;
     }
 
-    /* ==========================================
-       5. MODERN SOHBET GİRİŞ ÇUBUĞU VE YAN MENÜ
-       ========================================== */
-    [data-testid="stChatInput"] {
-        background: rgba(29, 20, 39, 0.95) !important;
-        border: 2px solid rgba(255, 255, 255, 0.45) !important;
+[data-testid="stChatInput"],
+    [data-testid="stChatInput"] > div {
+        background: rgba(255, 240, 245, 0.96) !important;
+        border: 2px solid #e11d48 !important;
         border-radius: 16px !important;
         box-shadow: 0 8px 24px rgba(157, 23, 77, 0.22) !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
+
     [data-testid="stChatInput"]:focus-within {
-        border-color: #ffffff !important;
-        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35) !important;
+        border-color: #9d174d !important;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5) !important;
     }
-    [data-testid="stChatInput"] textarea {
-        color: #ffffff !important;
+
+    /* Kullanıcının yazdığı yazı rengi (Koyu pembe / vişne tonu) */
+    [data-testid="stChatInput"] textarea,
+    .stChatInputContainer input {
+        color: #880e4f !important;
+        -webkit-text-fill-color: #880e4f !important;
+        caret-color: #be185d !important;
+        font-weight: 600 !important;
     }
+
+    /* Yer tutucu (Placeholder: "çılgın mühendis'e bir görev ver...") rengi */
+    [data-testid="stChatInput"] textarea::placeholder {
+        color: rgba(136, 14, 79, 0.55) !important;
+        -webkit-text-fill-color: rgba(136, 14, 79, 0.55) !important;
+    }
+
+    /* Gönder (Send) ikonu butonu */
     [data-testid="stChatInput"] button {
-        background-color: #ff5e7e !important;
+        background-color: #be185d !important;
         color: #ffffff !important;
         border-radius: 10px !important;
+    }
+    [data-testid="stChatInput"] button svg {
+        fill: #ffffff !important;
     }
 
     /* Yan Menü (Sidebar) */
